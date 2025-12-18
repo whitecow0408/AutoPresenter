@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-primary text-white">새 발표 만들기</div>
+            <div class="card-body">
+                <form action="/upload" method="POST" enctype="multipart/form-data">
+                    <label>발표 제목</label>
+                    <input type="text" name="title" class="form-control mb-3" required>
+                    <label>PDF 파일 (슬라이드)</label>
+                    <input type="file" name="pdf_file" class="form-control mb-3" accept=".pdf" required>
+                    <button type="submit" class="btn btn-primary w-100">업로드 및 슬라이드 변환</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <h4 class="mt-4 mt-md-0">내 발표 목록</h4>
+        <div class="list-group">
+            {% for p in presentations %}
+                <div class="list-group-item d-flex justify-content-between align-items-center">
+                    <span class="text-truncate" style="max-width: 150px;" title="{{ p.title }}">
+                        {{ p.title }}
+                    </span>
+                    
+                    <div class="d-flex align-items-center">
+                        <a href="/editor/{{ p.id }}" class="btn btn-sm btn-outline-secondary me-1">대본 수정</a>
+                        <a href="/player/{{ p.id }}" class="btn btn-sm btn-success me-1">▶ 재생</a>
+                        
+                        <form action="/delete/{{ p.id }}" method="POST" onsubmit="return confirm('정말 삭제하시겠습니까?');" style="margin: 0;">
+                            <button type="submit" class="btn btn-sm btn-danger">X</button>
+                        </form>
+                    </div>
+                </div>
+            {% else %}
+                <div class="list-group-item text-center text-muted py-4">
+                    아직 만들어진 발표가 없습니다.<br>
+                    왼쪽에서 PDF를 업로드해보세요!
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

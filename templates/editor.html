@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>대본 편집: {{ presentation.title }}</h2>
+<form method="POST">
+    {% for slide in presentation.slides %}
+    <div class="card mb-4">
+        <div class="row g-0">
+            <div class="col-md-4">
+                <img src="{{ url_for('static', filename=slide.image_path) }}" class="img-fluid rounded-start">
+            </div>
+            <div class="col-md-8">
+                <div class="card-body">
+                    <h5 class="card-title">슬라이드 #{{ slide.slide_number + 1 }}</h5>
+                    <textarea name="script_{{ slide.id }}" class="form-control" rows="4" placeholder="AI가 읽을 대본을 입력하세요">{{ slide.script or '' }}</textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+    <button type="submit" class="btn btn-success btn-lg w-100 mb-5">저장하고 발표 생성하기 (음성 변환)</button>
+</form>
+{% endblock %}

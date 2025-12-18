@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card mx-auto" style="max-width: 400px;">
+    <div class="card-body">
+        <h3 class="card-title text-center">로그인</h3>
+        <form action="/login" method="POST">
+            <input type="text" name="username" class="form-control mb-2" placeholder="아이디" required>
+            <input type="password" name="password" class="form-control mb-3" placeholder="비밀번호" required>
+            <button type="submit" class="btn btn-primary w-100">로그인</button>
+        </form>
+        <div class="text-center mt-3">
+            <a href="/signup">회원가입하러 가기</a>
+        </div>
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="alert alert-danger mt-3">{{ messages[0] }}</div>
+            {% endif %}
+        {% endwith %}
+    </div>
+</div>
+{% endblock %}
